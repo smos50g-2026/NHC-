@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مشاريع NHC العقارية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style id="app-style">
+/* Layout: شريط علوي ثابت + غلاف بحري متدرج فيه أفق مباني، ثم ورقة بيضاء بحواف مستديرة تحمل القوائم. الاتجاه من اليمين لليسار. */
+:root {
+  --bg: #F0F5FA;
+  --surface: #FFFFFF;
+  --surface-2: #F5F8FC;
+  --fg: #10202E;
+  --muted: #587081;
+  --line: #DAE4ED;
+  --accent: #2C6A9A;
+  --accent-strong: #1B4869;
+  --accent-soft: #E1EDF7;
+  --on-accent: #FFFFFF;
+  --good: #1B7552; --good-soft: #DFF1E8;
+  --warn: #7F5400; --warn-soft: #FAEFD6;
+  --idle: #566878; --idle-soft: #E8EDF2;
+  --danger: #B3261E; --danger-soft: #FBE4E2;
+  --hero-a: #0E2A40;
+  --hero-b: #21507A;
+  --hero-fg: #FFFFFF;
+  --hero-muted: #B7CCDD;
+  --hero-chip: rgba(255,255,255,.15);
+  --hero-good: rgba(98,207,159,.22); --hero-good-fg: #98E6C3;
+  --hero-warn: rgba(237,187,98,.22); --hero-warn-fg: #F5D08E;
+  --shadow: 0 1px 2px rgba(16,32,46,.06), 0 10px 26px rgba(16,32,46,.07);
+  --font-body: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", Tahoma, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A131C; --surface: #131F2B; --surface-2: #192836; --fg: #E6EDF3; --muted: #98AABA; --line: #243646;
+    --accent: #7FB0D6; --accent-strong: #B5D2E8; --accent-soft: #1A3246; --on-accent: #0A131C;
+    --good: #62CF9F; --good-soft: #16362B; --warn: #EDBB62; --warn-soft: #3A2F15;
+    --idle: #9AACBB; --idle-soft: #1F2F3D; --danger: #F2B8B5; --danger-soft: #3C1F1E;
+    --hero-a: #08192A; --hero-b: #153953;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A131C; --surface: #131F2B; --surface-2: #192836; --fg: #E6EDF3; --muted: #98AABA; --line: #243646;
+  --accent: #7FB0D6; --accent-strong: #B5D2E8; --accent-soft: #1A3246; --on-accent: #0A131C;
+  --good: #62CF9F; --good-soft: #16362B; --warn: #EDBB62; --warn-soft: #3A2F15;
+  --idle: #9AACBB; --idle-soft: #1F2F3D; --danger: #F2B8B5; --danger-soft: #3C1F1E;
+  --hero-a: #08192A; --hero-b: #153953;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+html { direction: rtl; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; text-align: start; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--hero-a); }
+button, input, select, textarea { font: inherit; color: inherit; }
+svg { display: block; flex: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.inner { max-width: 760px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* الشريط العلوي */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--hero-a); color: var(--hero-fg); }
+.bar .inner { display: flex; align-items: center; gap: 10px; min-height: 58px; padding-block: 9px; }
+.bar-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-width: 40px; padding-inline: 0; border: 0; border-radius: 999px; background: var(--hero-chip); color: var(--hero-fg); cursor: pointer; flex: none; }
+.bar-btn:hover { background: rgba(255,255,255,.24); }
+.bar-btn.pill { padding-inline: 14px; font-size: 14px; font-weight: 500; }
+.logo { display: inline-flex; align-items: center; height: 36px; padding-inline: 12px; border-radius: 10px; background: var(--hero-chip); font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: .1em; flex: none; }
+.crumb { flex: 1; min-width: 0; font-size: 13px; color: var(--hero-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* الغلاف */
+.hero { position: relative; overflow: hidden; background: linear-gradient(165deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg); }
+.hero .sky { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 96px; fill: #fff; opacity: .07; }
+.hero .inner { position: relative; padding-block: 10px 46px; }
+.hero h1 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.65rem; line-height: 1.35; text-wrap: balance; overflow-wrap: anywhere; }
+.hero-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--hero-muted); font-size: 14px; }
+.hero .chip { background: var(--hero-chip); color: var(--hero-fg); }
+.hero .chip.good { background: var(--hero-good); color: var(--hero-good-fg); }
+.hero .chip.warn { background: var(--hero-warn); color: var(--hero-warn-fg); }
+
+.sheet { position: relative; z-index: 2; margin-top: -24px; background: var(--bg); border-radius: 26px 26px 0 0; }
+.sheet .inner { padding-block: 24px 48px; }
+.sheet .inner.pad-save { padding-bottom: 120px; }
+
+.view.fwd-dir, .view.back-dir { animation: slide .24s ease-out both; }
+.view.fwd-dir { --from: -12px; }
+.view.back-dir { --from: 12px; }
+@keyframes slide { from { opacity: 0; transform: translateX(var(--from, 0px)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view.fwd-dir, .view.back-dir { animation: none; } }
+
+.label { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--accent-soft); color: var(--accent-strong); white-space: nowrap; }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.idle { background: var(--idle-soft); color: var(--idle); }
+
+/* المجتمعات */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+.tile { position: relative; overflow: hidden; min-height: 138px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); text-align: start; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform .16s ease, border-color .16s ease; }
+.tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tile .glyph { position: absolute; inset-inline-end: 8px; bottom: -22px; font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: 1; color: var(--accent-soft); user-select: none; pointer-events: none; }
+.tile > * { position: relative; }
+.tile .glyph { position: absolute; }
+.tile-name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
+.tile-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+.tile-types { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+
+/* المشاريع */
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.pcard { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); text-align: start; cursor: pointer; transition: border-color .16s ease; }
+.pcard:hover { border-color: var(--accent); }
+.ico-box { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 15px; background: var(--accent-soft); color: var(--accent-strong); flex: none; }
+.pc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pc-title { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; line-height: 1.4; overflow-wrap: anywhere; }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-end { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.go { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--accent); }
+
+/* معلومات المشروع */
+.info { margin: 0 0 24px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.info-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info-row:last-child { border-bottom: 0; }
+.info-row .ii { color: var(--accent); margin-top: 2px; }
+.info-row dt { font-size: 12px; color: var(--muted); }
+.info-row dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+a.link { color: var(--accent); text-underline-offset: 3px; font-weight: 500; }
+
+/* العقارات */
+.units { display: flex; flex-direction: column; gap: 12px; }
+details.unit { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+details.unit > summary { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 16px; cursor: pointer; }
+details.unit > summary::-webkit-details-marker { display: none; }
+details.unit[open] > summary { background: var(--surface-2); }
+.u-top { display: flex; align-items: center; gap: 10px; }
+.u-title { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
+.u-caret { color: var(--accent); transition: transform .18s ease; }
+details.unit[open] .u-caret { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .u-caret { transition: none; } }
+.u-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.u-price b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.u-price small { color: var(--muted); font-size: 12.5px; }
+.u-net { color: var(--good); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.u-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 13.5px; }
+.u-stats span { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.fields { margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 16px; border-top: 1px dashed var(--line); }
+.fields dt { font-size: 12px; color: var(--muted); margin: 0; }
+.fields dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.fields .wide { grid-column: 1 / -1; }
+.empty { padding: 34px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 20px; background: var(--surface); }
+.note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* التعديل */
+.edit-card { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); margin-bottom: 14px; }
+.edit-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: var(--font-display); font-weight: 600; }
+.edit-head span { flex: 1; min-width: 0; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fld.wide { grid-column: 1 / -1; }
+.fld > span { font-size: 12px; color: var(--muted); }
+.fld input, .fld select, .fld textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--fg); font-size: 16px; min-height: 44px; }
+.fld textarea { min-height: 84px; resize: vertical; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.fld input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding-inline: 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font-weight: 500; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.danger { color: var(--danger); }
+.btn.danger.armed { background: var(--danger-soft); border-color: var(--danger); }
+.btn.small { min-height: 36px; padding-inline: 12px; font-size: 13px; }
+.btn.add { width: 100%; border-style: dashed; color: var(--accent-strong); }
+.btn[disabled] { opacity: .55; cursor: default; }
+.savebar { position: fixed; inset-inline: 0; bottom: 0; z-index: 7; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(16,32,46,.08); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.savebar .inner { display: flex; align-items: center; gap: 10px; padding-block: 10px; }
+.save-status { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); }
+.save-status.err { color: var(--danger); }
+.save-status.dirty { color: var(--warn); }
+</style>
+
+<div id="root"></div>
+<script type="application/json" id="data">{"v":1,"communities":[{"name":"خزام","projects":[{"name":"ترف 1","type":"فلل","city":"خزام","delivery":"2030","units":[{"type":"فيلا","land":300,"built":280,"beds":"4","baths":"5","parking":"2","price":1500000,"subsidy":150000,"support":"نعم","status":"متاحة","id":"نموذج  A end","floor":"2"}]},{"name":"ترف 2","type":"فلل","units":[]},{"name":"خزام بارك ريزيدنس","type":"شقق","units":[]}]},{"name":"الفرسان","projects":[{"name":"عبية هايتس 1","type":"شقق","city":"الفرسان","delivery":"2030","units":[{"id":"مثال-002","example":true,"type":"شقة","built":140,"beds":"3","baths":"3","floor":"3","direction":"شرق","parking":"1","price":850000,"status":"متاحة"},{"id":"3 غرف ","type":"شقة"}]},{"name":"عبية هايتس 2","type":"شقق","units":[{"id":"نموذج A-173","type":"شقة","built":173,"beds":"2","baths":"2","floor":"الأول","notes":"مبنى A · شقة غرفتين مع مجلس · دورتا مياه ضيوف: 2 · شرفة"},{"id":"نموذج A-148","type":"شقة","built":148,"beds":"2","baths":"2","floor":"الأول","notes":"مبنى A · دورة مياه ضيوف: 1 · شرفة"},{"id":"نموذج A-132","type":"شقة","built":132,"beds":"2","baths":"2","floor":"الأرضي إلى الرابع","notes":"مبنى A · دورة مياه ضيوف: 1 · شرفة"},{"id":"نموذج A-126","type":"شقة","built":126,"beds":"2","baths":"2","floor":"الأرضي","notes":"مبنى A · دورة مياه ضيوف: 1"},{"id":"نموذج A-122","type":"شقة","built":122,"beds":"2","baths":"2","floor":"الأرضي إلى الرابع","notes":"مبنى A · دورة مياه ضيوف: 1"},{"id":"نموذج B-144","type":"شقة","built":144,"beds":"3","baths":"2","floor":"الأرضي إلى الرابع","notes":"مبنى B · دورة مياه ضيوف: 1 · صفحة الملخص في الكتيّب تذكر غرفتين، والمخطط وقائمة الغرف تُظهران 3 غرف."},{"id":"نموذج C-185","type":"شقة","built":185,"beds":"3","baths":"3","floor":"الأول","notes":"مبنى C · غرفة مجلس · دورة مياه ضيوف: 1 · صفحة الملخص في الكتيّب تذكر غرفتين، والمخطط وقائمة الغرف تُظهران 3 غرف."},{"id":"نموذج C-160","type":"شقة","built":160,"beds":"3","baths":"2","floor":"الأول","notes":"مبنى C · دورة مياه ضيوف: 1 · شرفة · صفحة الملخص في الكتيّب تذكر غرفتين، والمخطط وقائمة الغرف تُظهران 3 غرف."},{"id":"نموذج C-144","type":"شقة","built":144,"beds":"3","baths":"2","floor":"الأرضي إلى الرابع","notes":"مبنى C · دورة مياه ضيوف: 1 · صفحة الملخص في الكتيّب تذكر غرفتين، والمخطط وقائمة الغرف تُظهران 3 غرف."},{"id":"نموذج C-122","type":"شقة","built":122,"beds":"2","baths":"2","floor":"الأرضي إلى الرابع","notes":"مبنى C · دورة مياه ضيوف: 1"}],"city":"الفرسان، شمال شرق الرياض","amenities":"11 مبنى: نموذج A عدد 2، ونموذج B عدد 2، ونموذج C عدد 7 · مسابح ومنطقة ألعاب أطفال داخل المشروع · نادٍ رياضي في مبنى A ومجلس في مبنى B وردهة في مبنى C","specs":"أرضيات بورسلان 60×60 · أسقف جبسية وشفاطات سقفية · تكييف كامل للشقة · فاصل شاور زجاجي وخلاطات مياه عالية الجودة · نوافذ زجاج مزدوج عازل للحرارة · مطبخ يتضمن الخزائن"},{"name":"عبية كوارتز 1","type":"فلل","units":[]},{"name":"عبية كوارتز 2","type":"فلل","units":[]},{"name":"عبية إيليت 1","type":"شقق","units":[]},{"name":"عبية إيليت 2","type":"شقق","units":[]}]},{"name":"الأصالة","projects":[{"name":"رحاب الأصالة","type":"شقق","units":[]},{"name":"وهج","type":"فلل","units":[]}]},{"name":"الربى","projects":[{"name":"سنايا","type":"فلل","units":[]},{"name":"رحاب الربى","support":"نعم","type":"","units":[]}]},{"name":"المشرقية","projects":[{"name":"دانية المشرقية","type":"شقق","units":[]}]}]}</script>
+<script id="app-script">
+/* البيانات تُقرأ من كتلة JSON أعلاه. نسخة ثابتة للعرض فقط.
+   لإضافة معلومة جديدة لكل العقارات: أضف سطراً إلى FIELDS. حقول المشروع: city · delivery · amenities · specs · mapUrl */
+document.documentElement.setAttribute("dir", "rtl");
+document.documentElement.setAttribute("lang", "ar");
+
+const TITLE = "مشاريع NHC العقارية";
+const RESET = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
+const $ = id => document.getElementById(id);
+let DATA = JSON.parse($("data").textContent).communities;
+
+const TYPES = ["", "فيلا", "شقة", "دوبلكس", "تاون هاوس"];
+const DIRS = ["", "شمال", "جنوب", "شرق", "غرب", "شمال شرق", "شمال غرب", "جنوب شرق", "جنوب غرب"];
+const SUPPORT = ["", "نعم", "لا"];
+const STATUS = ["", "متاحة", "محجوزة", "مباعة"];
+const PTYPES = ["", "فلل", "شقق"];
+
+/* input: text | num | select | url | area | calc(للعرض فقط) */
+const FIELDS = [
+  { key: "type", label: "نوع الوحدة", input: "select", options: TYPES },
+  { key: "land", label: "مساحة الأرض", input: "num", unit: "م²" },
+  { key: "built", label: "مساحة البناء", input: "num", unit: "م²" },
+  { key: "beds", label: "غرف النوم", input: "text" },
+  { key: "baths", label: "دورات المياه", input: "text" },
+  { key: "floor", label: "الطابق", input: "text" },
+  { key: "direction", label: "الاتجاه", input: "select", options: DIRS },
+  { key: "parking", label: "المواقف", input: "text" },
+  { key: "price", label: "السعر", input: "num", unit: "ر.س" },
+  { key: "subsidy", label: "قيمة الدعم", input: "num", unit: "ر.س" },
+  { key: "net", label: "السعر بعد الدعم", input: "calc", unit: "ر.س" },
+  { key: "ppm", label: "سعر المتر", input: "calc", unit: "ر.س/م²" },
+  { key: "support", label: "استحقاق الدعم", input: "select", options: SUPPORT },
+  { key: "status", label: "الحالة", input: "select", options: STATUS },
+  { key: "images", label: "رابط الصور والمخطط", input: "url", show: "عرض الصور" },
+  { key: "notes", label: "ملاحظات", input: "area", wide: true }
+];
+
+const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+const plural = (n, f) => n === 0 ? f[0] : n === 1 ? f[1] : n === 2 ? f[2] : n <= 10 ? f[3].replace("#", n) : f[4].replace("#", n);
+const P_PROJ = ["لا مشاريع", "مشروع واحد", "مشروعان", "# مشاريع", "# مشروعاً"];
+const P_UNIT = ["لا عقارات بعد", "عقار واحد", "عقاران", "# عقارات", "# عقاراً"];
+const P_COMM = ["", "مجتمع واحد", "مجتمعان", "# مجتمعات", "# مجتمعاً"];
+
+/* أيقونات */
+const ic = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const PATH = {
+  villa: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  apt: "M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2",
+  area: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  bed: "M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M7 9V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2",
+  bath: "M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2",
+  floor: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+  pencil: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4",
+  plus: "M12 5v14M5 12h14",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  pin: "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  star: "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  left: "M15 6l-6 6 6 6",
+  right: "M9 6l6 6-6 6"
+};
+const projIcon = t => ic(t === "فلل" ? PATH.villa : PATH.apt, 24);
+const SKY = '<svg class="sky" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 90V58h22V34h18v24h12V44h16V22h22v36h14V38h18V60h16V28h20v32h14V48h22V18h24v42h16V40h18v20h14V30h20v22h22V62h14V90z"/></svg>';
+
+const supportChip = s => s === "نعم" ? '<span class="chip good">مؤهل للدعم</span>'
+  : s === "لا" ? '<span class="chip idle">غير مدعوم</span>'
+  : "";
+const statusChip = s => !s ? "" : `<span class="chip ${s === "متاحة" ? "good" : s === "محجوزة" ? "warn" : "idle"}">${esc(s)}</span>`;
+
+/* الحالة */
+let state = { c: null, p: null };
+let dir = "";
+let canEdit = false, artifactApi = null;
+let editing = false, draft = null, dirty = false, saving = false, cancelArmed = false, delArmed = null;
+let statusMsg = { text: "", kind: "" };
+
+const clone = o => JSON.parse(JSON.stringify(o));
+const cur = () => editing ? draft : DATA;
+
+function derive(u) {
+  const d = Object.assign({}, u);
+  if (typeof u.price === "number" && typeof u.subsidy === "number") d.net = u.price - u.subsidy;
+  if (typeof u.price === "number" && typeof u.built === "number" && u.built > 0) d.ppm = u.price / u.built;
+  return d;
+}
+const has = v => v !== undefined && v !== null && v !== "";
+
+function fieldShow(f, v) {
+  if (f.input === "url") { const u = safeUrl(v); return u ? `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(f.show)}</a>` : ""; }
+  if (f.input === "num" || f.input === "calc") return `${nf.format(v)} <span style="color:var(--muted);font-weight:400">${esc(f.unit)}</span>`;
+  return esc(v);
+}
+
+function unitCard(raw) {
+  const u = derive(raw);
+  const title = esc(u.id || u.type || "عقار");
+  const area = has(u.built) ? u.built : u.land;
+  const stats = [
+    has(area) ? `<span>${ic(PATH.area, 17)}${nf.format(area)} م²</span>` : "",
+    has(u.beds) ? `<span>${ic(PATH.bed, 17)}${esc(u.beds)} غرف</span>` : "",
+    has(u.baths) ? `<span>${ic(PATH.bath, 17)}${esc(u.baths)} حمام</span>` : "",
+    has(u.floor) ? `<span>${ic(PATH.floor, 17)}الطابق ${esc(u.floor)}</span>` : ""
+  ].join("");
+  const price = typeof u.price === "number"
+    ? `<div class="u-price"><b>${nf.format(u.price)}</b><small>ر.س</small>${typeof u.net === "number" && u.subsidy ? `<span class="u-net">بعد الدعم ${nf.format(u.net)} ر.س</span>` : ""}</div>` : "";
+  const rows = FIELDS.map(f => {
+    const v = u[f.key];
+    if (!has(v)) return "";
+    const out = fieldShow(f, v);
+    return out ? `<div class="${f.wide ? "wide" : ""}"><dt>${esc(f.label)}</dt><dd>${out}</dd></div>` : "";
+  }).join("");
+  return `<details class="unit"><summary>
+    <div class="u-top"><span class="u-title">${title}${u.example ? '<span class="chip idle">مثال تجريبي</span>' : ""}</span>${statusChip(u.status)}<span class="u-caret">${ic(PATH.left)}</span></div>
+    ${price}${stats ? `<div class="u-stats">${stats}</div>` : ""}
+  </summary><dl class="fields">${rows}</dl></details>`;
+}
+
+/* نماذج التعديل */
+function inputHtml(f, val, scope, idx) {
+  const attrs = `data-scope="${scope}" data-k="${f.key}"${idx !== undefined ? ` data-i="${idx}"` : ""}`;
+  const v = has(val) ? val : "";
+  if (f.input === "select") {
+    return `<select ${attrs}>${f.options.map(o => `<option value="${esc(o)}"${o === v ? " selected" : ""}>${o ? esc(o) : "غير محدد"}</option>`).join("")}</select>`;
+  }
+  if (f.input === "area") return `<textarea ${attrs} rows="3">${esc(v)}</textarea>`;
+  if (f.input === "num") return `<input ${attrs} type="text" inputmode="decimal" autocomplete="off" value="${esc(v)}">`;
+  if (f.input === "url") return `<input ${attrs} type="url" inputmode="url" dir="ltr" placeholder="https://" value="${esc(v)}">`;
+  return `<input ${attrs} type="text" autocomplete="off" value="${esc(v)}">`;
+}
+const fld = (label, inner, wide) => `<label class="fld${wide ? " wide" : ""}"><span>${esc(label)}</span>${inner}</label>`;
+
+function projectEditHtml(p) {
+  const pf = [
+    ["name", "اسم المشروع", "text", null, false],
+    ["type", "نوع الوحدات", "select", PTYPES, false],
+    ["support", "استحقاق الدعم", "select", SUPPORT, false],
+    ["city", "المدينة / الحي", "text", null, false],
+    ["delivery", "تاريخ التسليم", "text", null, false],
+    ["mapUrl", "رابط الموقع (خرائط Google)", "url", null, true],
+    ["amenities", "المرافق والخدمات", "area", null, true],
+    ["specs", "المواصفات", "area", null, true]
+  ].map(([k, l, t, o, w]) => fld(l, inputHtml({ key: k, input: t, options: o }, p[k], "p"), w)).join("");
+  return `<div class="edit-card"><div class="edit-head"><span>بيانات المشروع</span></div><div class="form-grid">${pf}</div></div>`;
+}
+
+function unitEditHtml(u, i) {
+  const idField = fld("رقم أو اسم العقار", inputHtml({ key: "id", input: "text" }, u.id, "u", i));
+  const rest = FIELDS.filter(f => f.input !== "calc").map(f => fld(f.label, inputHtml(f, u[f.key], "u", i), f.wide)).join("");
+  const armed = delArmed === i;
+  return `<div class="edit-card" data-unit="${i}"><div class="edit-head"><span>${esc(u.id || "عقار جديد")}${u.example ? ' <span class="chip idle">مثال تجريبي</span>' : ""}</span>
+    <button class="btn danger small${armed ? " armed" : ""}" data-act="del" data-i="${i}" type="button">${ic(PATH.trash, 16)}${armed ? "تأكيد الحذف" : "حذف"}</button></div>
+    <div class="form-grid">${idField}${rest}</div></div>`;
+}
+
+function saveBarHtml() {
+  const t = statusMsg.text || (dirty ? "تعديلات غير محفوظة" : "لا توجد تعديلات بعد");
+  const k = statusMsg.kind || (dirty ? "dirty" : "");
+  return `<div class="savebar"><div class="inner"><span class="save-status ${k}" id="save-status" role="status">${esc(t)}</span>
+    <button class="btn" data-act="cancel" type="button"${saving ? " disabled" : ""}>${cancelArmed ? "تأكيد التجاهل" : "إلغاء"}</button>
+    <button class="btn primary" data-act="save" type="button"${saving ? " disabled" : ""}>حفظ التعديلات</button></div></div>`;
+}
+function setStatus(text, kind) {
+  statusMsg = { text: text || "", kind: kind || "" };
+  const s = $("save-status");
+  if (s) { s.textContent = text || (dirty ? "تعديلات غير محفوظة" : "لا توجد تعديلات بعد"); s.className = "save-status " + (kind || (dirty ? "dirty" : "")); }
+}
+
+/* الرسم */
+function render(opts) {
+  const keepScroll = opts && opts.keepScroll;
+  const y = window.scrollY;
+  const data = cur();
+  let bl, crumb, title, sub, body, br = "";
+
+  if (state.c === null) {
+    const nProj = data.reduce((n, c) => n + c.projects.length, 0);
+    const nUnits = data.reduce((n, c) => n + c.projects.reduce((m, p) => m + p.units.filter(u => !u.example).length, 0), 0);
+    bl = '<span class="logo" aria-hidden="true">NHC</span>';
+    crumb = "دليل المشاريع السكنية";
+    title = "مشاريع NHC";
+    sub = [plural(data.length, P_COMM), plural(nProj, P_PROJ)].concat(nUnits ? [plural(nUnits, P_UNIT)] : []).map(esc).join(" · ");
+    body = `<p class="label">اختر المجتمع</p><div class="tiles">` + data.map((c, i) => {
+      const types = [...new Set(c.projects.map(p => p.type).filter(Boolean))];
+      return `<button class="tile" data-act="c" data-i="${i}" type="button"><span class="glyph" aria-hidden="true">${esc(c.name.replace(/^ال/, "").charAt(0))}</span>
+        <span class="tile-name">${esc(c.name)}</span>
+        <span class="tile-meta"><span>${esc(plural(c.projects.length, P_PROJ))}</span><span class="tile-types">${types.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</span></span></button>`;
+    }).join("") + `</div>`;
+  } else if (state.p === null) {
+    const c = data[state.c];
+    bl = `<button class="bar-btn" data-act="back" type="button" aria-label="رجوع">${ic(PATH.right)}</button>`;
+    crumb = "NHC";
+    title = esc(c.name);
+    sub = esc(plural(c.projects.length, P_PROJ));
+    body = `<p class="label">المشاريع</p><div class="cards">` + c.projects.map((p, i) =>
+      `<button class="pcard" data-act="p" data-i="${i}" type="button"><span class="ico-box">${projIcon(p.type)}</span>
+        <span class="pc-main"><span class="pc-title">${esc(p.name)}</span><span class="pc-tags">${p.type ? `<span class="chip">${esc(p.type)}</span>` : ""}${supportChip(p.support)}</span></span>
+        <span class="pc-end"><span>${esc(plural(p.units.length, P_UNIT))}</span><span class="go">${ic(PATH.left, 18)}</span></span></button>`
+    ).join("") + `</div>`;
+  } else {
+    const c = data[state.c], p = c.projects[state.p];
+    bl = editing ? '<span class="logo" aria-hidden="true">NHC</span>' : `<button class="bar-btn" data-act="back" type="button" aria-label="رجوع">${ic(PATH.right)}</button>`;
+    crumb = editing ? `وضع التعديل · ${esc(p.name)}` : `NHC › ${esc(c.name)}`;
+    if (canEdit && !editing) br = `<button class="bar-btn pill" data-act="edit" type="button">${ic(PATH.pencil, 17)}تعديل</button>`;
+    title = esc(p.name);
+    sub = (p.type ? `<span class="chip">${esc(p.type)}</span>` : "") + supportChip(p.support);
+
+    if (editing) {
+      body = projectEditHtml(p)
+        + `<p class="label">العقارات (${p.units.length})</p>`
+        + p.units.map(unitEditHtml).join("")
+        + `<button class="btn add" data-act="add" type="button">${ic(PATH.plus, 18)}إضافة عقار</button>`;
+    } else {
+      const info = [];
+      if (p.city) info.push([PATH.pin, "المدينة / الحي", esc(p.city)]);
+      if (p.delivery) info.push([PATH.cal, "تاريخ التسليم", esc(p.delivery)]);
+      if (p.amenities) info.push([PATH.star, "المرافق والخدمات", esc(p.amenities)]);
+      if (p.specs) info.push([PATH.shield, "المواصفات", esc(p.specs)]);
+      const map = safeUrl(p.mapUrl);
+      if (map) info.push([PATH.pin, "الموقع", `<a class="link" href="${esc(map)}" target="_blank" rel="noopener">فتح في الخرائط</a>`]);
+      body = info.length ? `<dl class="info" style="margin-inline:0">${info.map(r => `<div class="info-row"><span class="ii">${ic(r[0], 20)}</span><div><dt>${r[1]}</dt><dd>${r[2]}</dd></div></div>`).join("")}</dl>` : "";
+      body += `<p class="label">العقارات${p.units.length ? " (" + p.units.length + ")" : ""}</p>`;
+      body += p.units.length ? `<div class="units">${p.units.map(unitCard).join("")}</div>`
+        : `<div class="empty">ستتوفر بيانات عقارات هذا المشروع قريباً.</div>`;
+      if (p.units.some(u => u.example)) body += `<p class="note">العقار الموسوم «مثال تجريبي» يوضح طريقة العرض، وبياناته ليست حقيقية.</p>`;
+    }
+  }
+
+  $("root").innerHTML = `<div class="bar"><div class="inner">${bl}<span class="crumb">${crumb}</span>${br}</div></div>
+    <section class="hero">${SKY}<div class="inner"><h1>${title}</h1><div class="hero-sub">${sub}</div></div></section>
+    <main class="sheet"><div class="inner${editing ? " pad-save" : ""}"><div class="view ${dir}">${body}</div></div></main>${editing ? saveBarHtml() : ""}`;
+  dir = "";
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+
+function go(next, d) { state = next; dir = d; delArmed = null; render(); }
+const up = () => state.p !== null ? { c: state.c, p: null } : { c: null, p: null };
+
+/* التعديل */
+function startEdit() { draft = clone(DATA); editing = true; dirty = false; cancelArmed = false; delArmed = null; statusMsg = { text: "", kind: "" }; render({ keepScroll: true }); }
+function endEdit() { editing = false; draft = null; dirty = false; cancelArmed = false; delArmed = null; statusMsg = { text: "", kind: "" }; render({ keepScroll: true }); }
+function markDirty() { dirty = true; cancelArmed = false; if (!statusMsg.kind) setStatus("", ""); }
+
+function toNum(s) {
+  const t = String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[,٬،\s]/g, "").replace(/٫/g, ".");
+  if (t === "") return { empty: true };
+  const n = Number(t);
+  return Number.isFinite(n) ? { n } : { bad: true };
+}
+
+function onField(e) {
+  const t = e.target;
+  if (!editing || !t.dataset || !t.dataset.scope) return;
+  const k = t.dataset.k;
+  const p = draft[state.c].projects[state.p];
+  const obj = t.dataset.scope === "p" ? p : p.units[+t.dataset.i];
+  const f = FIELDS.find(x => x.key === k);
+  let v = t.value;
+  if (f && f.input === "num") {
+    const r = toNum(v);
+    if (r.bad) { t.setAttribute("aria-invalid", "true"); return; }
+    t.removeAttribute("aria-invalid");
+    if (r.empty) delete obj[k]; else obj[k] = r.n;
+  } else {
+    if (v === "") delete obj[k]; else obj[k] = v;
+  }
+  if (t.dataset.scope === "u") delete obj.example;
+  markDirty();
+}
+
+function cleanDraft(d) {
+  return d.map(c => ({ name: c.name, projects: c.projects.map(p => {
+    const q = {};
+    Object.keys(p).forEach(k => { if (k !== "units" && has(p[k])) q[k] = p[k]; });
+    q.name = p.name || "مشروع";
+    q.type = p.type || "";
+    q.support = p.support || "";
+    q.units = (p.units || []).map(u => { const r = {}; Object.keys(u).forEach(k => { if (has(u[k]) && !(k === "example" && !u[k])) r[k] = u[k]; }); return r; })
+      .filter(u => Object.keys(u).length);
+    return q;
+  })}));
+}
+
+/* بناء الصفحة الكاملة عند الحفظ: نفس ما نشرته الأداة، مع البيانات الجديدة */
+function buildDoc(communities) {
+  const json = JSON.stringify({ v: 1, communities }).replace(/</g, "\\u003c");
+  const css = $("app-style").textContent;
+  const js = $("app-script").textContent;
+  return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" + RESET + "</style></head><body>\n"
+    + "<title>" + TITLE + "</title>\n"
+    + '<meta name="claude:viewport-fit-sides" content="cover">\n'
+    + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap">\n'
+    + '<style id="app-style">' + css + "</style>\n\n"
+    + '<div id="root"></div>\n'
+    + '<script type="application/json" id="data">' + json + "<\/script>\n"
+    + '<script id="app-script">' + js + "<\/script>\n\n"
+    + "</body></html>";
+}
+
+function stash() {
+  try { sessionStorage.setItem("nhc-draft", JSON.stringify({ c: state.c, p: state.p, draft })); } catch (e) {}
+}
+
+async function save() {
+  if (saving) return;
+  if (!artifactApi) { setStatus("الحفظ غير متاح في هذا العرض.", "err"); return; }
+  if (!dirty) { setStatus("لا توجد تعديلات لحفظها.", ""); return; }
+  saving = true; setStatus("جارٍ الحفظ…", "");
+  document.querySelectorAll(".savebar .btn").forEach(b => b.disabled = true);
+  try {
+    await artifactApi.publish(buildDoc(cleanDraft(draft)));
+  } catch (e) {
+    saving = false;
+    document.querySelectorAll(".savebar .btn").forEach(b => b.disabled = false);
+    const code = e && e.code;
+    if (code === "conflict") { stash(); setStatus("نُشرت نسخة أحدث من الصفحة. ستُحمَّل من جديد وتعود تعديلاتك.", "err"); }
+    else if (code === "not_writer" || code === "not_granted" || code === "not_declared" || code === "consent_required") { canEdit = false; setStatus("هذا العرض للقراءة فقط، ولا يمكن حفظ التعديلات.", "err"); }
+    else if (code === "rate_limited") setStatus("محاولات حفظ كثيرة. انتظر قليلاً ثم أعد المحاولة.", "err");
+    else setStatus("تعذر الحفظ. أعد المحاولة.", "err");
+  }
+}
+
+/* الأحداث */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const a = t.dataset.act, i = +t.dataset.i;
+  if (a === "c") return go({ c: i, p: null }, "fwd-dir");
+  if (a === "p") return go({ c: state.c, p: i }, "fwd-dir");
+  if (a === "back") return go(up(), "back-dir");
+  if (a === "edit") return startEdit();
+  if (a === "add") {
+    draft[state.c].projects[state.p].units.push({});
+    markDirty(); render({ keepScroll: true });
+    const cards = document.querySelectorAll("[data-unit]");
+    const last = cards[cards.length - 1];
+    if (last) { last.scrollIntoView({ block: "center" }); const inp = last.querySelector("input"); if (inp) inp.focus({ preventScroll: true }); }
+    return;
+  }
+  if (a === "del") {
+    if (delArmed === i) { draft[state.c].projects[state.p].units.splice(i, 1); delArmed = null; markDirty(); render({ keepScroll: true }); }
+    else {
+      delArmed = i; t.classList.add("armed"); t.innerHTML = ic(PATH.trash, 16) + "تأكيد الحذف";
+      setTimeout(() => { if (delArmed === i) { delArmed = null; t.classList.remove("armed"); t.innerHTML = ic(PATH.trash, 16) + "حذف"; } }, 4000);
+    }
+    return;
+  }
+  if (a === "cancel") {
+    if (dirty && !cancelArmed) { cancelArmed = true; t.textContent = "تأكيد التجاهل"; return; }
+    return endEdit();
+  }
+  if (a === "save") return save();
+});
+document.addEventListener("input", onField);
+document.addEventListener("change", onField);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !editing && state.c !== null) go(up(), "back-dir");
+});
+
+render();
+
+
+</script>
+
+</body></html>
